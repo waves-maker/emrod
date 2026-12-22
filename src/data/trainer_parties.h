@@ -3284,7 +3284,7 @@ static const struct TrainerMonItemCustomMoves sParty_Phoebe[] = {
         .lvl = 50,
         .species = SPECIES_BANETTE,
         .heldItem = ITEM_SCOPE_LENS,
-        .moves = {MOVE_SHADOW_BALL, MOVE_RETURN, MOVE_WILL_O_WISP, MOVE_SHADOW_SNEAK}
+        .moves = {MOVE_SHADOW_BALL, MOVE_RETURN, MOVE_WILL_O_WISP, MOVE_THUNDERBOLT}
     },
     {
         .iv = 255,
@@ -3336,7 +3336,7 @@ static const struct TrainerMonItemCustomMoves sParty_Glacia[] = {
         .lvl = 53,
         .species = SPECIES_ARTICUNO,
         .heldItem = ITEM_NEVER_MELT_ICE,
-        .moves = {MOVE_ICE_BEAM, MOVE_WATER_PULSE, MOVE_TOXIC, MOVE_ROOST}
+        .moves = {MOVE_ICE_BEAM, MOVE_WATER_PULSE, MOVE_TOXIC, MOVE_REFLECT}
     },
     {
         .iv = 255,
