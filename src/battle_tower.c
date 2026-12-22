@@ -3246,22 +3246,10 @@ u8 SetFacilityPtrsGetLevel(void)
 
 u8 GetFrontierEnemyMonLevel(u8 lvlMode)
 {
-    u8 level;
-
-    switch (lvlMode)
-    {
-    default:
-    case FRONTIER_LVL_50:
-        level = FRONTIER_MAX_LEVEL_50;
-        break;
-    case FRONTIER_LVL_OPEN:
-        level = GetHighestLevelInPlayerParty();
-        if (level < FRONTIER_MIN_LEVEL_OPEN)
-            level = FRONTIER_MIN_LEVEL_OPEN;
-        break;
-    }
-
-    return level;
+    // Apocalypse City standardizes every Battle Frontier opponent at level 50,
+    // including facilities that originally scaled to the player's party.
+    (void)lvlMode;
+    return FRONTIER_MAX_LEVEL_50;
 }
 
 s32 GetHighestLevelInPlayerParty(void)
@@ -3327,7 +3315,6 @@ static u16 GetBattleTentTrainerId(void)
 
 static u8 SetTentPtrsGetLevel(void)
 {
-    u8 level = TENT_MIN_LEVEL;
     u32 facility = VarGet(VAR_FRONTIER_FACILITY);
 
     if (facility == FRONTIER_FACILITY_FACTORY)
@@ -3351,11 +3338,8 @@ static u8 SetTentPtrsGetLevel(void)
         gFacilityTrainerMons = gBattleFrontierMons;
     }
 
-    level = GetHighestLevelInPlayerParty();
-    if (level < TENT_MIN_LEVEL)
-        level = TENT_MIN_LEVEL;
-
-    return level;
+    // Battle Tent opponents use the same fixed level as the other facilities.
+    return FRONTIER_MAX_LEVEL_50;
 }
 
 static void SetNextBattleTentOpponent(void)
