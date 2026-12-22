@@ -46,7 +46,7 @@
 #include "union_room_chat.h"
 #include "constants/items.h"
 #include "constants/moves.h"
-#include "constants/pokemon.h"
+#include "constants/species.h"
 
 extern const u8 EventScript_ResetAllMapFlags[];
 
