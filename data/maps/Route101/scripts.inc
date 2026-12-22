@@ -261,7 +261,7 @@ Route101_Text_PleaseHelp:
 Route101_Text_DontLeaveMe:
 	.string "The breach is still active!\p"
 	.string "We need to secure the route before\n"
-	.string "anyone heads back to the checkpoint.$
+	.string "anyone heads back to the checkpoint.$"
 
 Route101_Text_YouSavedMe:
 	.string "PROF. BIRCH: You made it through…\p"
@@ -276,14 +276,14 @@ Route101_Text_YouSavedMe:
 Route101_Text_TakeTiredPokemonToPokeCenter:
 	.string "If your team is exhausted, return to\n"
 	.string "the transit shelter or use a field\l"
-	.string "medical station.$
+	.string "medical station.$"
 
 Route101_Text_WildPokemonInTallGrass:
 	.string "The grass beyond the markers is\n"
 	.string "outside the secure perimeter.\p"
-	.string "Wild POKéMON activity is elevated.$
+	.string "Wild POKéMON activity is elevated.$"
 
 Route101_Text_RouteSign:
 	.string "PERIMETER ACCESS ROAD 01\n"
-	.string "{UP_ARROW} OLDALE BUFFER SECTOR$
+	.string "{UP_ARROW} OLDALE BUFFER SECTOR$"
 
