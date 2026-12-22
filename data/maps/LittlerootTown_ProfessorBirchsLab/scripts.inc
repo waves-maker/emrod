@@ -726,7 +726,7 @@ LittlerootTown_ProfessorBirchsLab_Text_HeardYouBeatRivalTakePokedex:
 	.string "First, take this POKéDEX. It will log\n"
 	.string "the POKéMON and signals we encounter.\p"
 	.string "The city's records are incomplete.\n"
-	.string "We need fresh field data.$
+	.string "We need fresh field data.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_ReceivedPokedex:
 	.string "{PLAYER} received the POKéDEX!$"
@@ -739,7 +739,7 @@ LittlerootTown_ProfessorBirchsLab_Text_ExplainPokedex:
 	.string "The eight district leaders each hold\n"
 	.string "part of the barrier network's history.\p"
 	.string "Earn their trust, collect their sector\n"
-	.string "seals, and report what you discover.$
+	.string "seals, and report what you discover.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_CountlessPokemonAwait:
 	.string "PROF. BIRCH: Countless POKéMON\n"
