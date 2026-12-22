@@ -31,7 +31,7 @@ EverGrandeCity_Text_EnteringPokemonLeague:
 	.string "CENTER GATE$"
 
 EverGrandeCity_Text_CitySign:
-	.string "EVER GRANDE CITY\p"
-	.string "“The paradise of flowers, the sea,\n"
-	.string "and POKéMON.”$"
+	.string "EVER GRANDE COMMAND COMPLEX\p"
+	.string "LEAGUE AND BARRIER CONTROL.\n"
+	.string "AUTHORIZED PERSONNEL ONLY.$"
 
