@@ -47,6 +47,7 @@
 #include "constants/items.h"
 #include "constants/moves.h"
 #include "constants/species.h"
+#include "constants/pokemon.h"
 
 extern const u8 EventScript_ResetAllMapFlags[];
 
