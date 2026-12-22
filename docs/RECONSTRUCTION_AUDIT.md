@@ -89,3 +89,12 @@ This audit has now confirmed the actual trainer party source files (`src/data/tr
 - Gym rewards: each of the eight Gym maps sets its corresponding badge flag.
 - Rewritten script string directives: scanned across the edited opening, Gym, district-sign and League script files; no unterminated `.string` lines remain.
 - Build, ROM playthrough and save/load testing remain unperformed.
+
+
+## Battle Frontier level normalization — follow-up
+
+- `src/battle_tower.c`: generated Battle Frontier opponent levels now resolve to `FRONTIER_MAX_LEVEL_50` for both the original Level 50 and Open Level modes. This covers the standard generated facility teams and the Frontier Brain paths that use the shared level resolver.
+- Battle Tent facility selection still loads its own trainer/mon tables, but its opponent-level resolver now also returns `FRONTIER_MAX_LEVEL_50` instead of scaling to the player's highest Pokémon.
+- This change intentionally affects opponent generation only; it does not rewrite player Pokémon or save-block structures.
+- Remaining special cases still require a dedicated audit: imported e-Reader / record-mixed trainer parties, stored apprentice parties, Trainer Hill's embedded challenge data, and scripted/link battles that bypass the shared facility-level resolver. No claim is made that every optional battle format has been normalized.
+- No build or emulator test is available yet; validation for this pass is source-level only.
