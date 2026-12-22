@@ -625,8 +625,9 @@ DewfordTown_Text_TinyIslandCommunity:
 	.string "everyone picks up on it right away.$"
 
 DewfordTown_Text_TownSign:
-	.string "DEWFORD TOWN\n"
-	.string "“A tiny island in the blue sea.”$"
+	.string "DEWFORD SECTOR\p"
+	.string "COASTAL RESCUE DEPOT.\n"
+	.string "TIDE GATES CLOSED UNTIL FURTHER NOTICE.$"
 
 DewfordTown_Text_GymSign:
 	.string "DEWFORD TOWN POKéMON GYM\n"
