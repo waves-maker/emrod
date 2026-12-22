@@ -915,10 +915,10 @@ RustboroCity_EventScript_Boy1::
 	end
 
 RustboroCity_Text_WeShortenItToDevon:
-	.string "The DEVON CORPORATION…\n"
-	.string "We all just shorten it to DEVON.\p"
-	.string "That company makes all sorts of\n"
-	.string "convenient products.$"
+	.string "DEVON keeps the pumps, generators and\n"
+	.string "wall anchors running.\p"
+	.string "Since the RUPTURE, every shipment goes\n"
+	.string "to the districts before the offices.$"
 
 RustboroCity_Text_SneakyLookingManWentAroundCorner:
 	.string "Hm? A sneaky-looking man?\p"
@@ -938,10 +938,11 @@ RustboroCity_Text_HeyThatsRustborosGymBadge:
 	.string "RUSTBORO's is the coolest, I'd say.$"
 
 RustboroCity_Text_YoureNewAroundHere:
-	.string "Oh? Who might you be?\n"
-	.string "You're a new face around these parts.\p"
-	.string "Have you just transferred into the\n"
-	.string "POKéMON TRAINER'S SCHOOL?$"
+	.string "You arrived after the last evacuation?\p"
+	.string "Then you haven't seen the old city\n"
+	.string "without the barrier lights.\p"
+	.string "ROXANNE keeps the stone archives sealed\n"
+	.string "until someone can check them safely.$"
 
 RustboroCity_Text_GymLeaderIsntEasyWithFire:
 	.string "I challenged the GYM LEADER, but…\p"
@@ -1129,8 +1130,8 @@ RustboroCity_Text_TunnelNearingCompletion:
 
 RustboroCity_Text_DevonCorpSign:
 	.string "DEVON CORPORATION\p"
-	.string "“For all your living needs, we make\n"
-	.string "it all.”$"
+	.string "EMERGENCY ENGINEERING, BARRIER\n"
+	.string "SYSTEMS AND CIVILIAN SUPPLIES.$"
 
 RustboroCity_Text_GymSign:
 	.string "RUSTBORO CITY POKéMON GYM\n"
@@ -1143,9 +1144,9 @@ RustboroCity_Text_DevonCorpBranchOfficeSign:
 	.string "and authorized personnel.”$"
 
 RustboroCity_Text_CitySign:
-	.string "RUSTBORO CITY\p"
-	.string "“The city probing the integration of\n"
-	.string "nature and science.”$"
+	.string "RUSTBORO SECTOR\p"
+	.string "STONE ARCHIVE DISTRICT.\n"
+	.string "LOWER ACCESS SEALED AFTER THE RUPTURE.$"
 
 RustboroCity_Text_TrainersSchoolSign:
 	.string "POKéMON TRAINER'S SCHOOL\p"
