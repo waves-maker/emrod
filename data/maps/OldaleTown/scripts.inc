@@ -330,18 +330,18 @@ OldaleTown_Movement_ReturnToOriginalPosition:
 
 OldaleTown_Text_SavingMyProgress:
 	.string "I'm logging the shelter's supply\n"
-	.string "inventory before the next convoy.$
+	.string "inventory before the next convoy.$"
 
 OldaleTown_Text_IWorkAtPokemonMart:
 	.string "Welcome to the supply counter.\p"
 	.string "We distribute field kits to teams\n"
-	.string "cleared for travel beyond the gate.$
+	.string "cleared for travel beyond the gate.$"
 
 OldaleTown_Text_ThisIsAPokemonMart:
 	.string "This counter supplies field teams.\p"
 	.string "Medical kits, POKé BALLS and other\n"
 	.string "essentials are available here.\p"
-	.string "Take this POTION for the road.$
+	.string "Take this POTION for the road.$"
 
 OldaleTown_Text_PotionExplanation:
 	.string "A POTION can be used anytime, so it's\n"
@@ -381,5 +381,5 @@ OldaleTown_Text_BrendanLetsGoBack:
 OldaleTown_Text_TownSign:
 	.string "OLDALE BUFFER SECTOR\p"
 	.string "CHECKPOINT BETWEEN TRANSIT AND\n"
-	.string "THE NORTHERN DISTRICTS.$
+	.string "THE NORTHERN DISTRICTS.$"
 
