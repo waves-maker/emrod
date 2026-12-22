@@ -851,16 +851,15 @@ LittlerootTown_EventScript_GiveRunningShoes::
 	return
 
 LittlerootTown_Text_OurNewHomeLetsGoInside:
-	.string "MOM: {PLAYER}, we're here, honey!\p"
-	.string "It must be tiring riding with our things\n"
-	.string "in the moving truck.\p"
-	.string "Well, this is LITTLEROOT TOWN.\p"
-	.string "How do you like it?\n"
-	.string "This is our new home!\p"
-	.string "It has a quaint feel, but it seems to be\n"
-	.string "an easy place to live, don't you think?\p"
-	.string "And, you get your own room, {PLAYER}!\n"
-	.string "Let's go inside.$"
+	.string "MOM: {PLAYER}, we're through the outer\n"
+	.string "checkpoint. We're safe for now.\p"
+	.string "The moving truck brought our supplies\n"
+	.string "inside the barrier.\p"
+	.string "This is the LITTLEROOT transit shelter.\n"
+	.string "It will be our home until the routes\l"
+	.string "outside are safe again.\p"
+	.string "Your room is ready, {PLAYER}. Come\n"
+	.string "inside; the sirens should start soon.$"
 
 LittlerootTown_Text_WaitPlayer:
 	.string "MOM: Wait, {PLAYER}!$"
@@ -920,13 +919,12 @@ LittlerootTown_Text_DangerousIfYouDontHavePokemon:
 	.string "your own POKéMON.$"
 
 LittlerootTown_Text_CanYouGoSeeWhatsHappening:
-	.string "Um, hi!\p"
-	.string "There are scary POKéMON outside!\n"
-	.string "I can hear their cries!\p"
-	.string "I want to go see what's going on,\n"
-	.string "but I don't have any POKéMON…\p"
-	.string "Can you go see what's happening\n"
-	.string "for me?$"
+	.string "The perimeter alarm just went off!\p"
+	.string "Something crossed the grass line, and\n"
+	.string "PROFESSOR BIRCH is still outside.\p"
+	.string "I can't get through the gate alone.\n"
+	.string "Can you reach him and find out what\l"
+	.string "broke through?$"
 
 LittlerootTown_Text_YouSavedBirch:
 	.string "You saved PROF. BIRCH!\n"
@@ -937,8 +935,9 @@ LittlerootTown_Text_GoodLuckCatchingPokemon:
 	.string "Good luck!$"
 
 LittlerootTown_Text_TownSign:
-	.string "LITTLEROOT TOWN\n"
-	.string "“A town that can't be shaded any hue.”$"
+	.string "TRANSIT SECTOR — LITTLEROOT\p"
+	.string "INNER SHELTER. KEEP THE GATE SEALED\n"
+	.string "WHEN THE WARNING LIGHTS FLASH.$"
 
 LittlerootTown_Text_ProfBirchsLab:
 	.string "PROF. BIRCH'S POKéMON LAB$"
