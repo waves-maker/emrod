@@ -127,16 +127,16 @@ EverGrandeCity_PokemonLeague_1F_Text_MustHaveAllGymBadges:
 	.string "BARRIER COMMAND COMPLEX.\p"
 	.string "ONLY A TRAINER WHO HAS EARNED ALL\n"
 	.string "EIGHT SECTOR SEALS MAY ENTER.\p"
-	.string "LET US VERIFY YOUR AUTHORIZATION.$
+	.string "LET US VERIFY YOUR AUTHORIZATION.$"
 
 EverGrandeCity_PokemonLeague_1F_Text_HaventObtainedAllBadges:
 	.string "YOUR AUTHORIZATION IS INCOMPLETE.\p"
 	.string "YOU MUST SECURE ALL EIGHT SECTOR\n"
 	.string "SEALS BEFORE ENTERING THE COMMAND\l"
-	.string "COMPLEX.$
+	.string "COMPLEX.$"
 
 EverGrandeCity_PokemonLeague_1F_Text_GoForth:
 	.string "THE EIGHT SECTORS HAVE TRUSTED YOU.\p"
 	.string "THE COMMAND COMPLEX IS AHEAD.\n"
-	.string "FIND THE SOURCE OF THE RUPTURE.$
+	.string "FIND THE SOURCE OF THE RUPTURE.$"
 
