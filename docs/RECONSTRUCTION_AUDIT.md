@@ -63,7 +63,7 @@ This audit has now confirmed the actual trainer party source files (`src/data/tr
 
 - `src/data/trainer_parties.h`: all 1,825 `.lvl` entries are set to 50.
 - `src/new_game.c`: after warping into the truck map, a new save creates six unique level-50 Pokémon from the 386 standard Kanto/Johto/Hoenn species. Obsolete Unown placeholders, Egg and None are excluded. The native `CreateMon` path initializes the Pokémon records; seen/caught Pokédex flags are set.
-- Gym leader introduction and defeat dialogue has been rewritten for all eight Hoenn Gyms to establish each leader's role in the post-Rupture city. Rustboro's city sign and Devon Corporation NPC dialogue now introduce the Stone Archive district and emergency infrastructure.
+- Gym leader introduction and defeat dialogue has been rewritten for all eight Hoenn Gyms to establish each leader's role in the post-Rupture city. The city signs for all eight Gym districts and Ever Grande now identify their emergency functions; Rustboro's Devon Corporation NPC dialogue introduces the Stone Archive district and emergency infrastructure.
 - The eight original Gym maps, their trainerbattle commands, badge reward scripts and warp events are retained. The city/route graph is still the original Hoenn graph; no claim is made that the districts have been physically merged or that all story gates have been reworked.
 
 ## Validation status
