@@ -18,12 +18,12 @@ The working branch is created from the current `master` HEAD. The restore branch
 |---|---|---|
 | Build | `Makefile`, `INSTALL.md`, `.github/workflows/build.yml` | GNU Make; ARM toolchain; target ROM is `pokeemerald.gba`. |
 | Runtime / boot | `src/main.c`, `src/intro.c`, `src/main_menu.c` | C code for the GBA runtime and menus. |
-| New game | `src/new_game.c`, `src/starter_choose.c` | New-save initialization and starter flow. Must preserve save initialization invariants. |
+| New game | `src/new_game.c`, `src/starter_choose.c`, `data/maps/InsideOfTruck/map.json` | `NewGameInitData()` clears the party, sets party count to zero and warps into the truck; starter selection is a separate flow. The replacement team must be inserted after party reset and before the player reaches a battle, while preserving all other initialization. |
 | Pokémon data / creation | `include/constants/species.h`, `src/pokemon.c`, `src/data/` | Species constants and core Pokémon creation/data code. |
 | Battles | `src/battle_setup.c`, `src/battle_main.c`, `src/battle_script_commands.c` | Trainer and wild battle setup/runtime. |
 | Event scripts | `data/event_scripts.s`, `data/scripts/*.inc`, `src/script.c`, `src/scrcmd.c` | Assembler event scripts and C script VM/commands. |
 | Maps / events | `data/maps.s`, `data/map_events.s`, `data/maps/`, `data/maps/map_groups.json` | Map headers, connections, layouts, object events and scripts are distributed across generated/include files. |
-| Trainers | `include/constants/trainers.h`, `include/constants/opponents.h`, `src/data/` | Trainer IDs/constants are in headers; exact party data include files still need mapping. |
+| Trainers | `include/constants/trainers.h`, `include/constants/opponents.h`, `src/data/trainers.h`, `src/data/trainer_parties.h` | Trainer records point to party arrays; party arrays contain actual `.lvl`, `.species`, IV and move data. Trainer level edits must cover every representation, not only trainer metadata. |
 | Save system | `src/save.c`, `src/load_save.c`, `src/new_game.c` | Flash-sector save slots; avoid structural save-block changes without a migration plan. |
 
 ## Map reuse candidates
@@ -33,7 +33,7 @@ The map catalog contains the original Hoenn towns and facilities, including:
 - Existing Pokémon Centers, Marts, Gyms and Ever Grande League rooms.
 - Abandoned Ship and other ruin/dungeon maps that may support the disaster setting.
 
-The catalog alone does not prove that these locations can be connected into one city without editing map headers, map connections, warps, object events and map scripts. Those relationships must be traced before map edits.
+The catalog alone does not prove that these locations can be connected into one city without editing map headers, map connections, warps, object events and map scripts. Gym map JSON files directly contain leader and trainer object events, scripts and warp destinations. Those relationships must be traced before map edits.
 
 ## Safety and implementation constraints
 
@@ -47,8 +47,8 @@ The catalog alone does not prove that these locations can be connected into one 
 
 ## Next audit steps
 
-- Identify all trainer party data files and macros, including multi-trainer, rematch, Frontier and scripted battle paths.
-- Trace the full new-game sequence and determine the safest point to replace the starter-only setup with six generated level-50 Pokémon.
+- Enumerate the contents of `src/data/trainers.h` and `src/data/trainer_parties.h`, including multi-trainer, rematch, Frontier and scripted battle paths; inspect alternate battle-team data.
+- Trace the full new-game sequence and determine the safest point to replace the starter-only setup with six generated level-50 Pokémon. `NewGameInitData()` currently explicitly sets `gPlayerPartyCount = 0` after clearing party data.
 - Enumerate the eight Gym maps, leaders, Elite Four and Champion, and inspect party structures and level fields.
 - Trace map group/header/connection/warp definitions and select a compact set of connected city districts.
 - Inspect existing build workflow and tool requirements; run a baseline build before gameplay changes when a build environment is available.
@@ -56,4 +56,4 @@ The catalog alone does not prove that these locations can be connected into one 
 
 ## Status
 
-This commit records the first repository audit only. No gameplay, trainer, map, save, or battle code has been modified yet. Compilation and emulator tests have not yet been run.
+This audit has now confirmed the actual trainer party source files (`src/data/trainers.h` and `src/data/trainer_parties.h`) and the new-game party reset point in `src/new_game.c`. The eight Gym maps are separate JSON map definitions; for example, Rustboro and Dewford Gym maps bind their leader sprites to event scripts. No gameplay, trainer, map, save, or battle code has been modified yet. Compilation and emulator tests have not yet been run.
