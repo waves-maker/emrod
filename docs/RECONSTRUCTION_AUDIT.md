@@ -23,7 +23,7 @@ The working branch is created from the current `master` HEAD. The restore branch
 | Battles | `src/battle_setup.c`, `src/battle_main.c`, `src/battle_script_commands.c` | Trainer and wild battle setup/runtime. |
 | Event scripts | `data/event_scripts.s`, `data/scripts/*.inc`, `src/script.c`, `src/scrcmd.c` | Assembler event scripts and C script VM/commands. |
 | Maps / events | `data/maps.s`, `data/map_events.s`, `data/maps/`, `data/maps/map_groups.json` | Map headers, connections, layouts, object events and scripts are distributed across generated/include files. |
-| Trainers | `include/constants/trainers.h`, `include/constants/opponents.h`, `src/data/trainers.h`, `src/data/trainer_parties.h` | Trainer records point to party arrays; party arrays contain actual `.lvl`, `.species`, IV and move data. A source scan counted 855 trainer definitions, 854 party arrays and 1,825 Pokémon entries. Existing levels range from 3 to 78, with only 19 entries already at level 50. Trainer level edits must cover every representation, not only trainer metadata. |
+| Trainers | `include/constants/trainers.h`, `include/constants/opponents.h`, `src/data/trainers.h`, `src/data/trainer_parties.h` | Trainer records point to party arrays; party arrays contain actual `.lvl`, `.species`, IV and move data. A source scan counted 855 trainer definitions, 854 party arrays and 1,825 Pokémon entries. The 1,825 `.lvl` fields in this file are now all set to 50 on the reconstruction branch. Battle Frontier facilities use separate data structures and level-scaling rules; they remain to be audited independently. |
 | Save system | `src/save.c`, `src/load_save.c`, `src/new_game.c` | Flash-sector save slots; avoid structural save-block changes without a migration plan. |
 
 ## Map reuse candidates
@@ -39,8 +39,8 @@ The catalog alone does not prove that these locations can be connected into one 
 
 1. Keep all work on `reconstruction/apocalypse-city`; never commit to `master`.
 2. Preserve the restore branch.
-3. Do not globally rewrite trainer levels until every trainer-party representation and battle-generation path has been identified.
-4. Do not add a random party generator until species bounds, egg/invalid species handling, move legality, ability selection, held-item policy and party insertion APIs are verified.
+3. The 1,825 standard trainer party entries are normalized to level 50. Separate Battle Frontier formats and dynamically generated battles remain outside that change.
+4. New-game initialization now creates six distinct random species at level 50 through `CreateMon`, from the 386 standard Kanto/Johto/Hoenn species (excluding obsolete Unown placeholders, Egg and None), and sets seen/caught Pokédex flags. `CreateMon` initializes OT, experience, moves, IVs, met data and stats. The insertion is after the truck warp so met location is valid.
 5. Prefer existing map assets and map scripts; validate every warp and event prerequisite.
 6. Keep save-block layout unchanged unless absolutely necessary.
 7. Do not claim a ROM build or in-game test until it has actually run in an environment with the required toolchain and assets.
