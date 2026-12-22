@@ -50,6 +50,7 @@ extern const u8 EventScript_ResetAllMapFlags[];
 
 static void ClearFrontierRecord(void);
 static void WarpToTruck(void);
+static void GiveStartingParty(void);
 static void ResetMiniGamesRecords(void);
 
 EWRAM_DATA bool8 gDifferentSaveFile = FALSE;
@@ -130,6 +131,36 @@ static void WarpToTruck(void)
     WarpIntoMap();
 }
 
+static void GiveStartingParty(void)
+{
+    u16 speciesList[PARTY_SIZE];
+    u16 species;
+    u32 personality;
+    s32 i, j;
+
+    // Draw six distinct, fully implemented species from the National Dex.
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        do
+        {
+            species = SPECIES_BULBASAUR + (Random() % (SPECIES_CHIMECHO - SPECIES_BULBASAUR + 1));
+            for (j = 0; j < i; j++)
+            {
+                if (speciesList[j] == species)
+                    break;
+            }
+        } while (j != i);
+
+        speciesList[i] = species;
+        CreateMon(&gPlayerParty[i], species, 50, USE_RANDOM_IVS, FALSE, 0, OT_ID_PLAYER_ID, 0);
+        personality = GetMonData(&gPlayerParty[i], MON_DATA_PERSONALITY);
+        HandleSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_SET_SEEN, personality);
+        HandleSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_SET_CAUGHT, personality);
+    }
+
+    gPlayerPartyCount = PARTY_SIZE;
+}
+
 void Sav2_ClearSetDefault(void)
 {
     ClearSav2();
@@ -193,6 +224,7 @@ void NewGameInitData(void)
     ResetFanClub();
     ResetLotteryCorner();
     WarpToTruck();
+    GiveStartingParty();
     RunScriptImmediately(EventScript_ResetAllMapFlags);
     ResetMiniGamesRecords();
     InitUnionRoomChatRegisteredTexts();
