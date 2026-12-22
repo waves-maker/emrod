@@ -23,7 +23,7 @@ The working branch is created from the current `master` HEAD. The restore branch
 | Battles | `src/battle_setup.c`, `src/battle_main.c`, `src/battle_script_commands.c` | Trainer and wild battle setup/runtime. |
 | Event scripts | `data/event_scripts.s`, `data/scripts/*.inc`, `src/script.c`, `src/scrcmd.c` | Assembler event scripts and C script VM/commands. |
 | Maps / events | `data/maps.s`, `data/map_events.s`, `data/maps/`, `data/maps/map_groups.json` | Map headers, connections, layouts, object events and scripts are distributed across generated/include files. |
-| Trainers | `include/constants/trainers.h`, `include/constants/opponents.h`, `src/data/trainers.h`, `src/data/trainer_parties.h` | Trainer records point to party arrays; party arrays contain actual `.lvl`, `.species`, IV and move data. Trainer level edits must cover every representation, not only trainer metadata. |
+| Trainers | `include/constants/trainers.h`, `include/constants/opponents.h`, `src/data/trainers.h`, `src/data/trainer_parties.h` | Trainer records point to party arrays; party arrays contain actual `.lvl`, `.species`, IV and move data. A source scan counted 855 trainer definitions, 854 party arrays and 1,825 Pokémon entries. Existing levels range from 3 to 78, with only 19 entries already at level 50. Trainer level edits must cover every representation, not only trainer metadata. |
 | Save system | `src/save.c`, `src/load_save.c`, `src/new_game.c` | Flash-sector save slots; avoid structural save-block changes without a migration plan. |
 
 ## Map reuse candidates
@@ -56,4 +56,4 @@ The catalog alone does not prove that these locations can be connected into one 
 
 ## Status
 
-This audit has now confirmed the actual trainer party source files (`src/data/trainers.h` and `src/data/trainer_parties.h`) and the new-game party reset point in `src/new_game.c`. The eight Gym maps are separate JSON map definitions; for example, Rustboro and Dewford Gym maps bind their leader sprites to event scripts. No gameplay, trainer, map, save, or battle code has been modified yet. Compilation and emulator tests have not yet been run.
+This audit has now confirmed the actual trainer party source files (`src/data/trainers.h` and `src/data/trainer_parties.h`) and the new-game party reset point in `src/new_game.c`. The eight Gym maps are separate JSON map definitions; for example, Rustboro and Dewford Gym maps bind their leader sprites to event scripts. A scan of trainer-party source shows 1,825 level fields spanning 3–78, so a correct level-50 pass must account for the full trainer-party catalog and alternate scripted teams. No gameplay, trainer, map, save, or battle code has been modified yet. Compilation and emulator tests have not yet been run.
