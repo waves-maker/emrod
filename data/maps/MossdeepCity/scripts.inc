@@ -394,8 +394,9 @@ MossdeepCity_Text_GymSign:
 	.string "“The mystic combination!”$"
 
 MossdeepCity_Text_CitySign:
-	.string "MOSSDEEP CITY\n"
-	.string "“Our slogan: Cherish POKéMON!”$"
+	.string "MOSSDEEP RESEARCH SECTOR\p"
+	.string "ANOMALY MONITORING AND\n"
+	.string "SIGNAL ANALYSIS FACILITY.$"
 
 MossdeepCity_Text_SpaceCenterSign:
 	.string "MOSSDEEP SPACE CENTER\n"
