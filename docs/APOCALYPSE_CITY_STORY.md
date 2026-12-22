@@ -58,7 +58,7 @@ Cartes utiles déjà repérées :
 
 ## Règles de combat
 
-- Niveau cible de tous les Pokémon de dresseurs : 50.
+- Niveau cible de tous les Pokémon de dresseurs : 50. Les 1 825 entrées standard de `trainer_parties.h` sont déjà normalisées à ce niveau ; les systèmes Frontier restent à vérifier.
 - La difficulté vient des tailles d'équipe, des sets de capacités, des objets tenus et de l'IA.
 - Les équipes de champions conservent une identité de type.
 - Les combats scénarisés et les équipes secondaires (rematches, doubles, événements et modes spéciaux) doivent être recensés explicitement.
@@ -66,8 +66,8 @@ Cartes utiles déjà repérées :
 
 ## Décisions techniques à valider avant implémentation
 
-- Choisir une liste d'espèces jouables sûre parmi les entrées réellement définies dans `gSpeciesInfo`, en excluant `SPECIES_NONE`, `SPECIES_EGG` et les entrées réservées.
-- Utiliser la création native des Pokémon et vérifier le niveau réel, les capacités, les PP, les stats, l'OT et l'insertion dans l'équipe.
-- Choisir le point exact après initialisation de la nouvelle partie où la zone de départ est déjà définie, afin d'éviter une donnée de lieu de rencontre invalide.
+- Le tirage de départ utilise désormais les 386 espèces standard de Kanto, Johto et Hoenn, en excluant `SPECIES_NONE`, `SPECIES_EGG` et les anciens placeholders Unown.
+- Le générateur de départ utilise `CreateMon` et l'équipe est créée après le warp vers le camion ; compilation et test en jeu restent à effectuer.
+- Le point d'insertion est après `WarpToTruck()` afin que la donnée de lieu de rencontre soit initialisée sur une carte valide.
 - Préserver le format des sauvegardes ; les flags de progression existants seront réutilisés autant que possible.
 - Construire une table de correspondance des niveaux de dresseurs avant toute modification en masse ; rechercher aussi les créations de Pokémon de script et les équipes non standard.
