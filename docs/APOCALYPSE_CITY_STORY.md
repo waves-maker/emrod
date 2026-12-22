@@ -8,7 +8,7 @@ La région a été coupée du monde après l'apparition d'une anomalie météoro
 
 Les survivants se sont regroupés dans une métropole fortifiée bâtie à partir des infrastructures et quartiers des anciennes villes de Hoenn. Les huit champions ont accepté d'y maintenir les arènes comme centres de formation, de ravitaillement et de protection. La Ligue sert désormais de centre de commandement et de dernier rempart scientifique.
 
-Le joueur arrive dans la ville avec une équipe déjà constituée. Il n'a pas à prouver qu'il sait capturer son premier Pokémon : il doit aider à comprendre la Rupture et gagner la confiance des huit secteurs.
+Le joueur arrive dans la ville avec une équipe déjà constituée. Le camion franchit le point de contrôle du secteur Transit ; une alarme de périmètre signale ensuite une brèche près de la zone d'étude de Birch. Le joueur doit aider à comprendre la Rupture et gagner la confiance des huit secteurs.
 
 ## Personnages et fonctions dramatiques
 
@@ -46,7 +46,7 @@ Les personnages et leurs identités d'origine sont conservés pour réutiliser l
 
 ## Carte et réemploi
 
-Les cartes candidates à réunir en districts sont les anciennes zones de Rustboro, Dewford, Mauville, Lavaridge, Petalburg, Fortree, Mossdeep et Sootopolis. Les huit cartes de Gym existantes sont conservées comme intérieurs spécialisés, avec les dialogues des champions réécrits. Les panneaux des huit secteurs et d'Ever Grande ont été réécrits pour annoncer leurs fonctions d'urgence ; Rustboro et Devon Corporation introduisent le district des archives et les infrastructures de secours. Les installations de la Ligue à Ever Grande deviennent le complexe central.
+Les cartes candidates à réunir en districts sont les anciennes zones de Rustboro, Dewford, Mauville, Lavaridge, Petalburg, Fortree, Mossdeep et Sootopolis. Les huit cartes de Gym existantes sont conservées comme intérieurs spécialisés, avec les dialogues des champions réécrits. L'introduction du camion et les dialogues de Littleroot présentent maintenant l'arrivée dans un abri d'urgence ; l'incident de Route 101 devient une brèche de périmètre. Les panneaux des huit secteurs et d'Ever Grande annoncent leurs fonctions d'urgence ; Rustboro et Devon Corporation introduisent le district des archives et les infrastructures de secours. Les installations de la Ligue à Ever Grande deviennent le complexe central.
 
 Cartes utiles déjà repérées :
 - Les huit cartes Gym, leurs leaders et leurs événements.
