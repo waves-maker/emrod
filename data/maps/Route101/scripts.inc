@@ -259,8 +259,9 @@ Route101_Text_PleaseHelp:
 	.string "BAG. Take it if you need backup!$"
 
 Route101_Text_DontLeaveMe:
-	.string "Wh-Where are you going?!\n"
-	.string "Don't leave me like this!$"
+	.string "The breach is still active!\p"
+	.string "We need to secure the route before\n"
+	.string "anyone heads back to the checkpoint.$
 
 Route101_Text_YouSavedMe:
 	.string "PROF. BIRCH: You made it through…\p"
@@ -273,18 +274,16 @@ Route101_Text_YouSavedMe:
 	.string "and show you what we found.$"
 
 Route101_Text_TakeTiredPokemonToPokeCenter:
-	.string "If POKéMON get tired, take them to\n"
-	.string "a POKéMON CENTER.\p"
-	.string "There's a POKéMON CENTER in OLDALE\n"
-	.string "TOWN right close by.$"
+	.string "If your team is exhausted, return to\n"
+	.string "the transit shelter or use a field\l"
+	.string "medical station.$
 
 Route101_Text_WildPokemonInTallGrass:
-	.string "Wild POKéMON will jump out at you in\n"
-	.string "tall grass.\p"
-	.string "If you want to catch POKéMON, you have\n"
-	.string "to go into the tall grass and search.$"
+	.string "The grass beyond the markers is\n"
+	.string "outside the secure perimeter.\p"
+	.string "Wild POKéMON activity is elevated.$
 
 Route101_Text_RouteSign:
-	.string "ROUTE 101\n"
-	.string "{UP_ARROW} OLDALE TOWN$"
+	.string "PERIMETER ACCESS ROAD 01\n"
+	.string "{UP_ARROW} OLDALE BUFFER SECTOR$
 
