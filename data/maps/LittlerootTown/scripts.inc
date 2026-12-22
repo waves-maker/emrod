@@ -912,13 +912,13 @@ LittlerootTown_Text_BirchSpendsDaysInLab:
 LittlerootTown_Text_IfYouGoInGrassPokemonWillJumpOut:
 	.string "The outer perimeter is unstable.\p"
 	.string "Stay inside the marked route until\n"
-	.string "the warning lights turn green.$
+	.string "the warning lights turn green.$"
 
 LittlerootTown_Text_DangerousIfYouDontHavePokemon:
 	.string "Your team is ready, but the route\n"
 	.string "outside is not secure.\p"
 	.string "Wait for the perimeter alarm and\n"
-	.string "follow the emergency markers.$
+	.string "follow the emergency markers.$"
 
 LittlerootTown_Text_CanYouGoSeeWhatsHappening:
 	.string "The perimeter alarm just went off!\p"
@@ -932,18 +932,18 @@ LittlerootTown_Text_YouSavedBirch:
 	.string "You brought PROFESSOR BIRCH back\n"
 	.string "from the perimeter breach.\p"
 	.string "The lab team is waiting for you.\n"
-	.string "Something is wrong beyond the wall.$
+	.string "Something is wrong beyond the wall.$"
 
 LittlerootTown_Text_GoodLuckCatchingPokemon:
 	.string "Good luck out there, {PLAYER}.\p"
 	.string "The eight sectors need someone who\n"
 	.string "can cross the city and bring back\l"
-	.string "answers.$
+	.string "answers.$"
 
 LittlerootTown_Text_TownSign:
 	.string "LITTLEROOT TRANSIT SECTOR\p"
 	.string "INNER SHELTER AND SUPPLY DEPOT.\n"
-	.string "OUTER GATE ACCESS IS RESTRICTED.$
+	.string "OUTER GATE ACCESS IS RESTRICTED.$"
 
 LittlerootTown_Text_ProfBirchsLab:
 	.string "PROF. BIRCH'S POKéMON LAB$"
