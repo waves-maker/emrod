@@ -95,6 +95,7 @@ This audit has now confirmed the actual trainer party source files (`src/data/tr
 
 - `src/battle_tower.c`: generated Battle Frontier opponent levels now resolve to `FRONTIER_MAX_LEVEL_50` for both the original Level 50 and Open Level modes. This covers the standard generated facility teams and the Frontier Brain paths that use the shared level resolver.
 - Battle Tent facility selection still loads its own trainer/mon tables, but its opponent-level resolver now also returns `FRONTIER_MAX_LEVEL_50` instead of scaling to the player's highest Pokémon.
+- Trainer Hill opponents now use `FRONTIER_MAX_LEVEL_50` instead of copying the player's highest party level.
 - This change intentionally affects opponent generation only; it does not rewrite player Pokémon or save-block structures.
-- Remaining special cases still require a dedicated audit: imported e-Reader / record-mixed trainer parties, stored apprentice parties, Trainer Hill's embedded challenge data, and scripted/link battles that bypass the shared facility-level resolver. No claim is made that every optional battle format has been normalized.
+- Remaining special cases still require a dedicated audit: imported e-Reader / record-mixed trainer parties, stored apprentice parties, scripted/link battles that bypass the shared facility-level resolver. Trainer Hill's embedded species/moveset data remains intact; its generated opponent level is fixed at 50. No claim is made that every optional battle format has been normalized.
 - No build or emulator test is available yet; validation for this pass is source-level only.
