@@ -220,14 +220,13 @@ Route101_EventScript_BirchsBag::
 	removeobject LOCALID_ROUTE101_ZIGZAGOON
 	setobjectxy LOCALID_PLAYER, 6, 13
 	applywaitmovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
-	special ChooseStarter
 	applywaitmovement LOCALID_ROUTE101_BIRCH, Route101_Movement_BirchApproachPlayer
 	msgbox Route101_Text_YouSavedMe, MSGBOX_DEFAULT
 	special HealPlayerParty
 	setflag FLAG_HIDE_ROUTE_101_BIRCH_ZIGZAGOON_BATTLE
 	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_BIRCH
 	setflag FLAG_HIDE_ROUTE_101_BIRCH_STARTERS_BAG
-	setvar VAR_BIRCH_LAB_STATE, 2
+	setvar VAR_BIRCH_LAB_STATE, 4
 	setvar VAR_ROUTE101_STATE, 3
 	clearflag FLAG_HIDE_MAP_NAME_POPUP
 	checkplayergender
@@ -267,9 +266,11 @@ Route101_Text_YouSavedMe:
 	.string "PROF. BIRCH: You made it through…\p"
 	.string "I was checking the perimeter readings\n"
 	.string "when a wild POKéMON cornered me.\p"
-	.string "You saved me, and the signal data too.\p"
-	.string "Come to my LAB. I need to show you\n"
-	.string "what we found beneath the barrier.$"
+	.string "Your team was ready when the alarm\n"
+	.string "sounded. Six partners, all prepared.\p"
+	.string "The signal data is more worrying.\p"
+	.string "Come to my LAB. I'll register your team\n"
+	.string "and show you what we found.$"
 
 Route101_Text_TakeTiredPokemonToPokeCenter:
 	.string "If POKéMON get tired, take them to\n"
