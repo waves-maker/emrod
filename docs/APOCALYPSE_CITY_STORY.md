@@ -46,7 +46,7 @@ Les personnages et leurs identités d'origine sont conservés pour réutiliser l
 
 ## Carte et réemploi
 
-Les cartes candidates à réunir en districts sont les anciennes zones de Rustboro, Dewford, Mauville, Lavaridge, Petalburg, Fortree, Mossdeep et Sootopolis. Les huit cartes de Gym existantes sont conservées comme intérieurs spécialisés, avec les dialogues des champions réécrits. Rustboro commence à recevoir les nouveaux textes de district (panneaux et Devon Corporation). Les installations de la Ligue à Ever Grande deviennent le complexe central.
+Les cartes candidates à réunir en districts sont les anciennes zones de Rustboro, Dewford, Mauville, Lavaridge, Petalburg, Fortree, Mossdeep et Sootopolis. Les huit cartes de Gym existantes sont conservées comme intérieurs spécialisés, avec les dialogues des champions réécrits. Les panneaux des huit secteurs et d'Ever Grande ont été réécrits pour annoncer leurs fonctions d'urgence ; Rustboro et Devon Corporation introduisent le district des archives et les infrastructures de secours. Les installations de la Ligue à Ever Grande deviennent le complexe central.
 
 Cartes utiles déjà repérées :
 - Les huit cartes Gym, leurs leaders et leurs événements.
@@ -54,7 +54,7 @@ Cartes utiles déjà repérées :
 - Le musée, Devon Corp, le ferry et les installations souterraines comme lieux d'enquête.
 - Abandoned Ship, Seafloor Cavern et les autres zones ruinées comme zones facultatives ou secteurs interdits.
 
-**Important :** ce document est un scénario et un plan de réemploi, pas la preuve que les cartes ont déjà été connectées. Les warps, connexions, scripts, flags, objets et conditions de progression doivent être modifiés et validés ensemble. Les anciennes cartes de villes ne doivent pas être considérées comme une seule carte urbaine tant que leur graphe de déplacements n'a pas été vérifié.
+**Important :** ce document est un scénario et un plan de réemploi, pas la preuve que les cartes ont déjà été connectées. Les panneaux et dialogues donnent maintenant une identité aux secteurs, mais les connexions, warps, flags, objets et conditions de progression restent ceux de Hoenn et doivent être reconstruits puis validés ensemble. Les anciennes cartes de villes ne doivent pas être considérées comme une seule carte urbaine tant que leur graphe de déplacements n'a pas été vérifié.
 
 ## Règles de combat
 
