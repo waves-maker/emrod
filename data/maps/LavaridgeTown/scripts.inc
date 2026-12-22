@@ -380,9 +380,9 @@ LavaridgeTown_Text_HotSpringsClaims:
 	.string "money…$"
 
 LavaridgeTown_Text_TownSign:
-	.string "LAVARIDGE TOWN\p"
-	.string "“POKéMON CENTER HOT SPRINGS\n"
-	.string "An excellent place for relaxing!”$"
+	.string "LAVARIDGE THERMAL SHELTER\p"
+	.string "EMERGENCY HEAT AND WATER\n"
+	.string "DISTRIBUTION POINT.$"
 
 LavaridgeTown_Text_GymSign:
 	.string "LAVARIDGE TOWN POKéMON GYM\n"
