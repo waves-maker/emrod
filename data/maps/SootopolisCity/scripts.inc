@@ -1358,9 +1358,9 @@ SootopolisCity_Text_GymSign:
 	.string "of pure water!”$"
 
 SootopolisCity_Text_CitySign:
-	.string "SOOTOPOLIS CITY\p"
-	.string "“The mystical city where history\n"
-	.string "slumbers.”$"
+	.string "SOOTOPOLIS RESERVOIR\p"
+	.string "LOWER WATERWORKS SEALED.\n"
+	.string "ACCESS REQUIRES ALL EIGHT SECTOR SEALS.$"
 
 SootopolisCity_Text_DoorIsClosed:
 	.string "The door is closed.$"
