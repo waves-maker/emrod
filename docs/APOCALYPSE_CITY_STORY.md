@@ -23,7 +23,7 @@ Le joueur arrive dans la ville avec une équipe déjà constituée. Il n'a pas �
 - **Juan** : contrôle les réserves d'eau et l'accès aux installations souterraines.
 - **Le Conseil des 4 et le Maître** : dirigent officiellement le dernier protocole de défense, dont le véritable objectif est dissimulé.
 
-Les personnages et leurs identités d'origine sont conservés dans un premier temps pour réutiliser les sprites, portraits et scripts existants. Les dialogues et leurs fonctions scénaristiques seront adaptés progressivement.
+Les personnages et leurs identités d'origine sont conservés pour réutiliser les sprites, portraits et scripts existants. Les dialogues d'introduction et de défaite des huit champions ont été adaptés à leurs fonctions de responsables de secteurs ; leurs scripts de combat, récompenses de badges et événements de progression restent ceux de la décompilation d'origine.
 
 ## Progression proposée
 
@@ -46,7 +46,7 @@ Les personnages et leurs identités d'origine sont conservés dans un premier te
 
 ## Carte et réemploi
 
-Les cartes candidates à réunir en districts sont les anciennes zones de Rustboro, Dewford, Mauville, Lavaridge, Petalburg, Fortree, Mossdeep et Sootopolis. Les huit cartes de Gym existantes sont conservées comme intérieurs spécialisés. Les installations de la Ligue à Ever Grande deviennent le complexe central.
+Les cartes candidates à réunir en districts sont les anciennes zones de Rustboro, Dewford, Mauville, Lavaridge, Petalburg, Fortree, Mossdeep et Sootopolis. Les huit cartes de Gym existantes sont conservées comme intérieurs spécialisés, avec les dialogues des champions réécrits. Rustboro commence à recevoir les nouveaux textes de district (panneaux et Devon Corporation). Les installations de la Ligue à Ever Grande deviennent le complexe central.
 
 Cartes utiles déjà repérées :
 - Les huit cartes Gym, leurs leaders et leurs événements.
