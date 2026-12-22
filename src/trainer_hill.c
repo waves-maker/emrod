@@ -23,6 +23,7 @@
 #include "window.h"
 #include "util.h"
 #include "constants/battle_ai.h"
+#include "constants/battle_frontier.h"
 #include "constants/event_object_movement.h"
 #include "constants/event_objects.h"
 #include "constants/items.h"
@@ -867,7 +868,9 @@ static void CreateNPCTrainerHillParty(u16 trainerId, u8 firstMonId)
 
     trId = trainerId - 1;
     SetUpDataStruct();
-    level = GetHighestLevelInPlayerParty();
+    // Apocalypse City keeps Trainer Hill opponents at the same fixed level
+    // as the other trainer encounters, rather than scaling to the player's party.
+    level = FRONTIER_MAX_LEVEL_50;
     floorId = GetFloorId();
     for (i = firstMonId, partySlot = 0; i < firstMonId + PARTY_SIZE / 2; i++, partySlot++)
     {

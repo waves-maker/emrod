@@ -614,8 +614,9 @@ MauvilleCity_Text_PokemonCanJumpYouOnBike:
 	.string "wild POKéMON could jump you.$"
 
 MauvilleCity_Text_CitySign:
-	.string "MAUVILLE CITY\n"
-	.string "“The bright and shiny city of fun!”$"
+	.string "MAUVILLE GRID SECTOR\p"
+	.string "MAIN POWER RELAY.\n"
+	.string "KEEP CLEAR OF DAMAGED CONDUITS.$"
 
 MauvilleCity_Text_GymSign:
 	.string "MAUVILLE CITY POKéMON GYM\n"

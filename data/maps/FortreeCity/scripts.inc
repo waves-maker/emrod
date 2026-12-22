@@ -142,9 +142,9 @@ FortreeCity_Text_UsedDevonScopePokemonFled:
 	.string "The startled POKéMON fled!$"
 
 FortreeCity_Text_CitySign:
-	.string "FORTREE CITY\n"
-	.string "“The treetop city that frolics with\l"
-	.string "nature.”$"
+	.string "FORTREE AERIAL WATCH\p"
+	.string "OBSERVATION TOWERS.\n"
+	.string "REPORT ALL SIGNALS BEYOND THE WALL.$"
 
 FortreeCity_Text_GymSign:
 	.string "FORTREE CITY POKéMON GYM\n"

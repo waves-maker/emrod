@@ -1,0 +1,45 @@
+name: Playable ROM build
+
+on:
+  push:
+    branches:
+      - reconstruction/apocalypse-city
+  pull_request:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-rom:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential binutils-arm-none-eabi gcc-arm-none-eabi libpng-dev
+
+      - name: Build project tools
+        run: make tools
+
+      - name: Compile playable ROM
+        run: make -j2 MODERN=1 COMPARE=0 all
+
+      - name: Verify ROM output
+        run: |
+          test -s pokeemerald_modern.gba
+          stat -c '%n %s bytes' pokeemerald_modern.gba
+
+      - name: Upload playable ROM
+        uses: actions/upload-artifact@v4
+        with:
+          name: pokemon-last-enclosure-rom
+          path: pokeemerald_modern.gba
+          if-no-files-found: error
+          retention-days: 14

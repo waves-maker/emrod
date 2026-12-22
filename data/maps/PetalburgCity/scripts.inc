@@ -717,8 +717,9 @@ PetalburgCity_Text_GymSign:
 	.string "“A man in pursuit of power!”$"
 
 PetalburgCity_Text_CitySign:
-	.string "PETALBURG CITY\n"
-	.string "“Where people mingle with nature.”$"
+	.string "PETALBURG CIVIL DEFENCE\p"
+	.string "FAMILY SHELTERS AND SECURITY\n"
+	.string "COORDINATION CENTRE.$"
 
 PetalburgCity_Text_WallyHouseSign:
 	.string "WALLY'S HOUSE$"

@@ -220,14 +220,13 @@ Route101_EventScript_BirchsBag::
 	removeobject LOCALID_ROUTE101_ZIGZAGOON
 	setobjectxy LOCALID_PLAYER, 6, 13
 	applywaitmovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
-	special ChooseStarter
 	applywaitmovement LOCALID_ROUTE101_BIRCH, Route101_Movement_BirchApproachPlayer
 	msgbox Route101_Text_YouSavedMe, MSGBOX_DEFAULT
 	special HealPlayerParty
 	setflag FLAG_HIDE_ROUTE_101_BIRCH_ZIGZAGOON_BATTLE
 	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_BIRCH
 	setflag FLAG_HIDE_ROUTE_101_BIRCH_STARTERS_BAG
-	setvar VAR_BIRCH_LAB_STATE, 2
+	setvar VAR_BIRCH_LAB_STATE, 4
 	setvar VAR_ROUTE101_STATE, 3
 	clearflag FLAG_HIDE_MAP_NAME_POPUP
 	checkplayergender
@@ -254,39 +253,37 @@ Route101_Text_HelpMe:
 	.string "H-help me!$"
 
 Route101_Text_PleaseHelp:
-	.string "Hello! You over there!\n"
-	.string "Please! Help!\p"
-	.string "In my BAG!\n"
-	.string "There's a POKé BALL!$"
+	.string "The perimeter alarm is failing!\n"
+	.string "Please, help me!\p"
+	.string "There's an emergency POKé BALL in my\n"
+	.string "BAG. Take it if you need backup!$"
 
 Route101_Text_DontLeaveMe:
-	.string "Wh-Where are you going?!\n"
-	.string "Don't leave me like this!$"
+	.string "The breach is still active!\p"
+	.string "We need to secure the route before\n"
+	.string "anyone heads back to the checkpoint.$"
 
 Route101_Text_YouSavedMe:
-	.string "PROF. BIRCH: Whew…\p"
-	.string "I was in the tall grass studying wild\n"
-	.string "POKéMON when I was jumped.\p"
-	.string "You saved me.\n"
-	.string "Thanks a lot!\p"
-	.string "Oh?\p"
-	.string "Hi, you're {PLAYER}{KUN}!\p"
-	.string "This is not the place to chat, so come\n"
-	.string "by my POKéMON LAB later, okay?$"
+	.string "PROF. BIRCH: You made it through…\p"
+	.string "I was checking the perimeter readings\n"
+	.string "when a wild POKéMON cornered me.\p"
+	.string "Your team was ready when the alarm\n"
+	.string "sounded. Six partners, all prepared.\p"
+	.string "The signal data is more worrying.\p"
+	.string "Come to my LAB. I'll register your team\n"
+	.string "and show you what we found.$"
 
 Route101_Text_TakeTiredPokemonToPokeCenter:
-	.string "If POKéMON get tired, take them to\n"
-	.string "a POKéMON CENTER.\p"
-	.string "There's a POKéMON CENTER in OLDALE\n"
-	.string "TOWN right close by.$"
+	.string "If your team is exhausted, return to\n"
+	.string "the transit shelter or use a field\l"
+	.string "medical station.$"
 
 Route101_Text_WildPokemonInTallGrass:
-	.string "Wild POKéMON will jump out at you in\n"
-	.string "tall grass.\p"
-	.string "If you want to catch POKéMON, you have\n"
-	.string "to go into the tall grass and search.$"
+	.string "The grass beyond the markers is\n"
+	.string "outside the secure perimeter.\p"
+	.string "Wild POKéMON activity is elevated.$"
 
 Route101_Text_RouteSign:
-	.string "ROUTE 101\n"
-	.string "{UP_ARROW} OLDALE TOWN$"
+	.string "PERIMETER ACCESS ROAD 01\n"
+	.string "{UP_ARROW} OLDALE BUFFER SECTOR$"
 

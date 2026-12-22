@@ -50,6 +50,7 @@ extern const u8 EventScript_ResetAllMapFlags[];
 
 static void ClearFrontierRecord(void);
 static void WarpToTruck(void);
+static void GiveStartingParty(void);
 static void ResetMiniGamesRecords(void);
 
 EWRAM_DATA bool8 gDifferentSaveFile = FALSE;
@@ -130,6 +131,41 @@ static void WarpToTruck(void)
     WarpIntoMap();
 }
 
+static void GiveStartingParty(void)
+{
+    u16 speciesList[PARTY_SIZE];
+    u16 species;
+    u16 speciesRoll;
+    u32 personality;
+    s32 i, j;
+
+    // Draw six distinct species from the 386 standard National Dex entries.
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        do
+        {
+            speciesRoll = Random() % (SPECIES_CELEBI + SPECIES_CHIMECHO - SPECIES_TREECKO + 1);
+            if (speciesRoll < SPECIES_CELEBI)
+                species = SPECIES_BULBASAUR + speciesRoll;
+            else
+                species = SPECIES_TREECKO + speciesRoll - SPECIES_CELEBI;
+            for (j = 0; j < i; j++)
+            {
+                if (speciesList[j] == species)
+                    break;
+            }
+        } while (j != i);
+
+        speciesList[i] = species;
+        CreateMon(&gPlayerParty[i], species, 50, USE_RANDOM_IVS, FALSE, 0, OT_ID_PLAYER_ID, 0);
+        personality = GetMonData(&gPlayerParty[i], MON_DATA_PERSONALITY);
+        HandleSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_SET_SEEN, personality);
+        HandleSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_SET_CAUGHT, personality);
+    }
+
+    gPlayerPartyCount = PARTY_SIZE;
+}
+
 void Sav2_ClearSetDefault(void)
 {
     ClearSav2();
@@ -193,6 +229,7 @@ void NewGameInitData(void)
     ResetFanClub();
     ResetLotteryCorner();
     WarpToTruck();
+    GiveStartingParty();
     RunScriptImmediately(EventScript_ResetAllMapFlags);
     ResetMiniGamesRecords();
     InitUnionRoomChatRegisteredTexts();

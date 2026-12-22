@@ -329,21 +329,19 @@ OldaleTown_Movement_ReturnToOriginalPosition:
 	step_end
 
 OldaleTown_Text_SavingMyProgress:
-	.string "I want to take a rest, so I'm saving my\n"
-	.string "progress.$"
+	.string "I'm logging the shelter's supply\n"
+	.string "inventory before the next convoy.$"
 
 OldaleTown_Text_IWorkAtPokemonMart:
-	.string "Hi!\n"
-	.string "I work at a POKéMON MART.\p"
-	.string "Can I get you to come with me?$"
+	.string "Welcome to the supply counter.\p"
+	.string "We distribute field kits to teams\n"
+	.string "cleared for travel beyond the gate.$"
 
 OldaleTown_Text_ThisIsAPokemonMart:
-	.string "This is a POKéMON MART.\n"
-	.string "Just look for our blue roof.\p"
-	.string "We sell a variety of goods including\n"
-	.string "POKé BALLS for catching POKéMON.\p"
-	.string "Here, I'd like you to have this as\n"
-	.string "a promotional item.$"
+	.string "This counter supplies field teams.\p"
+	.string "Medical kits, POKé BALLS and other\n"
+	.string "essentials are available here.\p"
+	.string "Take this POTION for the road.$"
 
 OldaleTown_Text_PotionExplanation:
 	.string "A POTION can be used anytime, so it's\n"
@@ -381,6 +379,7 @@ OldaleTown_Text_BrendanLetsGoBack:
 	.string "{PLAYER}, you should hustle back, too.$"
 
 OldaleTown_Text_TownSign:
-	.string "OLDALE TOWN\n"
-	.string "“Where things start off scarce.”$"
+	.string "OLDALE BUFFER SECTOR\p"
+	.string "CHECKPOINT BETWEEN TRANSIT AND\n"
+	.string "THE NORTHERN DISTRICTS.$"
 
