@@ -45,11 +45,15 @@
 #include "mystery_gift.h"
 #include "union_room_chat.h"
 #include "constants/items.h"
+#include "constants/moves.h"
+#include "constants/pokemon.h"
 
 extern const u8 EventScript_ResetAllMapFlags[];
 
 static void ClearFrontierRecord(void);
-static void WarpToTruck(void);
+static void WarpToLeague(void);
+static void GiveLeagueTeam(void);
+static void FillLeaguePC(void);
 static void ResetMiniGamesRecords(void);
 
 EWRAM_DATA bool8 gDifferentSaveFile = FALSE;
@@ -124,10 +128,62 @@ static void ClearFrontierRecord(void)
     gSaveBlock2Ptr->frontier.opponentNames[1][0] = EOS;
 }
 
-static void WarpToTruck(void)
+static void WarpToLeague(void)
 {
-    SetWarpDestination(MAP_GROUP(MAP_INSIDE_OF_TRUCK), MAP_NUM(MAP_INSIDE_OF_TRUCK), WARP_ID_NONE, -1, -1);
+    SetWarpDestination(MAP_GROUP(MAP_EVER_GRANDE_CITY_POKEMON_LEAGUE_1F),
+                       MAP_NUM(MAP_EVER_GRANDE_CITY_POKEMON_LEAGUE_1F),
+                       WARP_ID_NONE, 5, 6);
     WarpIntoMap();
+}
+
+// The six requested level-50 Pokémon. Moves are chosen for broad coverage
+// using the Generation III move pool; held items are standard competitive picks.
+static void GiveLeagueTeam(void)
+{
+    static const u16 species[PARTY_SIZE] = {
+        SPECIES_SCEPTILE, SPECIES_BLAZIKEN, SPECIES_SWAMPERT,
+        SPECIES_FLYGON, SPECIES_TAUROS, SPECIES_EXEGGUTOR
+    };
+    static const u16 items[PARTY_SIZE] = {
+        ITEM_LEFTOVERS, ITEM_CHARCOAL, ITEM_MYSTIC_WATER,
+        ITEM_SOFT_SAND, ITEM_CHOICE_BAND, ITEM_LEFTOVERS
+    };
+    static const u16 moves[PARTY_SIZE][MAX_MON_MOVES] = {
+        { MOVE_LEAF_BLADE, MOVE_DRAGON_CLAW, MOVE_EARTHQUAKE, MOVE_ROCK_SLIDE },
+        { MOVE_BLAZE_KICK, MOVE_SKY_UPPERCUT, MOVE_EARTHQUAKE, MOVE_ROCK_SLIDE },
+        { MOVE_SURF, MOVE_EARTHQUAKE, MOVE_ICE_BEAM, MOVE_ROCK_SLIDE },
+        { MOVE_EARTHQUAKE, MOVE_DRAGON_CLAW, MOVE_FLAMETHROWER, MOVE_ROCK_SLIDE },
+        { MOVE_RETURN, MOVE_EARTHQUAKE, MOVE_ROCK_SLIDE, MOVE_SHADOW_BALL },
+        { MOVE_PSYCHIC, MOVE_GIGA_DRAIN, MOVE_SLEEP_POWDER, MOVE_EXPLOSION }
+    };
+    u8 i, j;
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        CreateMon(&gPlayerParty[i], species[i], 50, 31, TRUE, 0, OT_ID_PLAYER_ID, 0);
+        for (j = 0; j < MAX_MON_MOVES; j++)
+            SetMonMoveSlot(&gPlayerParty[i], moves[i][j], j);
+        SetMonData(&gPlayerParty[i], MON_DATA_HELD_ITEM, &items[i]);
+    }
+    gPlayerPartyCount = PARTY_SIZE;
+}
+
+// One of every species in the Generation III National Pokédex, at level 50.
+// CreateBoxMonAt also supplies each Pokémon's normal level-up moveset.
+static void FillLeaguePC(void)
+{
+    u16 species;
+    u8 box = 0;
+    u8 slot = 0;
+    for (species = SPECIES_BULBASAUR; species <= SPECIES_DEOXYS; species++)
+    {
+        CreateBoxMonAt(box, slot, species, 50, 31, FALSE, 0, OT_ID_PLAYER_ID, 0);
+        slot++;
+        if (slot == IN_BOX_COUNT)
+        {
+            slot = 0;
+            box++;
+        }
+    }
 }
 
 void Sav2_ClearSetDefault(void)
@@ -180,6 +236,8 @@ void NewGameInitData(void)
     gPlayerPartyCount = 0;
     ZeroPlayerPartyMons();
     ResetPokemonStorageSystem();
+    GiveLeagueTeam();
+    FillLeaguePC();
     ClearRoamerData();
     ClearRoamerLocationData();
     gSaveBlock1Ptr->registeredItem = ITEM_NONE;
@@ -192,7 +250,7 @@ void NewGameInitData(void)
     InitDewfordTrend();
     ResetFanClub();
     ResetLotteryCorner();
-    WarpToTruck();
+    WarpToLeague();
     RunScriptImmediately(EventScript_ResetAllMapFlags);
     ResetMiniGamesRecords();
     InitUnionRoomChatRegisteredTexts();
