@@ -57,3 +57,17 @@ The catalog alone does not prove that these locations can be connected into one 
 ## Status
 
 This audit has now confirmed the actual trainer party source files (`src/data/trainers.h` and `src/data/trainer_parties.h`) and the new-game party reset point in `src/new_game.c`. The eight Gym maps are separate JSON map definitions; for example, Rustboro and Dewford Gym maps bind their leader sprites to event scripts. A scan of trainer-party source shows 1,825 level fields spanning 3–78, so a correct level-50 pass must account for the full trainer-party catalog and alternate scripted teams. No gameplay, trainer, map, save, or battle code has been modified yet. Compilation and emulator tests have not yet been run.
+
+
+## Implemented on reconstruction/apocalypse-city
+
+- `src/data/trainer_parties.h`: all 1,825 `.lvl` entries are set to 50.
+- `src/new_game.c`: after warping into the truck map, a new save creates six unique level-50 Pokémon from the 386 standard Kanto/Johto/Hoenn species. Obsolete Unown placeholders, Egg and None are excluded. The native `CreateMon` path initializes the Pokémon records; seen/caught Pokédex flags are set.
+- Gym leader introduction and defeat dialogue has been rewritten for all eight Hoenn Gyms to establish each leader's role in the post-Rupture city. Rustboro's city sign and Devon Corporation NPC dialogue now introduce the Stone Archive district and emergency infrastructure.
+- The eight original Gym maps, their trainerbattle commands, badge reward scripts and warp events are retained. The city/route graph is still the original Hoenn graph; no claim is made that the districts have been physically merged or that all story gates have been reworked.
+
+## Validation status
+
+- Static source checks: verified 1,825 trainer level fields; verified the party-generation species range excludes Egg/None and obsolete Unown IDs; verified the eight Gym leader dialogue labels remain present and terminated.
+- Build: not run. The GitHub Actions workflow has produced no workflow runs/check-runs for the draft PR, and this environment cannot resolve `github.com` for a local clone.
+- Emulator/progression/save tests: not run. Do not treat the current branch as a finished or validated ROM.
