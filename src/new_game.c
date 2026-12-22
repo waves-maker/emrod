@@ -135,15 +135,20 @@ static void GiveStartingParty(void)
 {
     u16 speciesList[PARTY_SIZE];
     u16 species;
+    u16 speciesRoll;
     u32 personality;
     s32 i, j;
 
-    // Draw six distinct, fully implemented species from the National Dex.
+    // Draw six distinct species from the 386 standard National Dex entries.
     for (i = 0; i < PARTY_SIZE; i++)
     {
         do
         {
-            species = SPECIES_BULBASAUR + (Random() % (SPECIES_CHIMECHO - SPECIES_BULBASAUR + 1));
+            speciesRoll = Random() % (SPECIES_CELEBI + SPECIES_CHIMECHO - SPECIES_TREECKO + 1);
+            if (speciesRoll < SPECIES_CELEBI)
+                species = SPECIES_BULBASAUR + speciesRoll;
+            else
+                species = SPECIES_TREECKO + speciesRoll - SPECIES_CELEBI;
             for (j = 0; j < i; j++)
             {
                 if (speciesList[j] == species)
