@@ -23,6 +23,7 @@
 #include "window.h"
 #include "util.h"
 #include "constants/battle_ai.h"
+#include "constants/battle_frontier.h"
 #include "constants/event_object_movement.h"
 #include "constants/event_objects.h"
 #include "constants/items.h"
