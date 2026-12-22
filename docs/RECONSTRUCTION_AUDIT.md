@@ -71,3 +71,21 @@ This audit has now confirmed the actual trainer party source files (`src/data/tr
 - Static source checks: verified 1,825 trainer level fields; verified the party-generation species range excludes Egg/None and obsolete Unown IDs; verified the eight Gym leader dialogue labels remain present and terminated.
 - Build: not run. The GitHub Actions workflow has produced no workflow runs/check-runs for the draft PR, and this environment cannot resolve `github.com` for a local clone.
 - Emulator/progression/save tests: not run. Do not treat the current branch as a finished or validated ROM.
+
+
+## Progression pass — opening and League
+
+- The Route 101 rescue no longer calls the original `ChooseStarter` special. The six level-50 Pokémon from new-game initialization remain the player's only starting party.
+- After the rescue, `VAR_BIRCH_LAB_STATE` is set to 4. The existing lab on-frame event then runs the Pokédex briefing and marks the adventure started, preserving the original save flags and the Oldale west-gate unlock.
+- Birch's lab briefing now establishes the eight-sector investigation and issues the Pokédex as a field-research tool.
+- Littleroot, Route 101 and Oldale tutorial text has been changed from the old “no Pokémon / catch Pokémon” tutorial to the shelter, perimeter breach and supply checkpoint narrative.
+- The League door now explicitly checks all eight flags `FLAG_BADGE01_GET` through `FLAG_BADGE08_GET`, rather than relying on only badge 6. The eight Gym scripts were verified to set their corresponding badge flags.
+- The existing Hoenn map graph and warps are intentionally retained in this pass. This keeps the original map assets and access scripts coherent while the story layer turns the towns into districts. It is not yet a physically merged city map or a fully rebuilt route topology.
+
+## Static validation after progression pass
+
+- Rescue event: no `ChooseStarter` call; sets `VAR_BIRCH_LAB_STATE, 4`; returns to Birch's lab.
+- League gate: all eight badge flags are checked.
+- Gym rewards: each of the eight Gym maps sets its corresponding badge flag.
+- Rewritten script string directives: scanned across the edited opening, Gym, district-sign and League script files; no unterminated `.string` lines remain.
+- Build, ROM playthrough and save/load testing remain unperformed.
