@@ -26,12 +26,12 @@ jobs:
           sudo apt-get install -y build-essential binutils-arm-none-eabi gcc-arm-none-eabi libpng-dev
 
       - name: Build project tools
-        run: make tools
+        run: ./build_tools.sh
 
       - name: Compile playable ROM
         run: make -j2 MODERN=1 COMPARE=0 all
 
       - name: Verify ROM output
         run: |
-          test -s pokeemerald.gba || test -s pokeemerald_modern.gba
-          find . -maxdepth 1 -type f -name '*.gba' -printf '%f %s bytes\\n'
+          test -s pokeemerald_modern.gba
+          stat -c '%n %s bytes' pokeemerald_modern.gba
